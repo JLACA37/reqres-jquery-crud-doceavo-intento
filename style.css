@@ -1,0 +1,45 @@
+/* ========================================
+   SECCIÓN DE AUTENTICACIÓN
+   ======================================== */
+.auth-section {
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   TEXTAREA
+   ======================================== */
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    transition: border-color 0.3s;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* ========================================
+   SECCIÓN DE OPERACIONES
+   ======================================== */
+.operations-section {
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   BOTÓN DE LOGOUT
+   ======================================== */
+#btnLogout {
+    font-size: 12px;
+    padding: 5px 15px;
+    width: auto;
+}
+
+#btnLogout:hover {
+    background: #c0392b !important;
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Empleados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👥 Sistema de Gestión de Empleados</h1>
+        <p class="subtitle">CRUD completo con jQuery y API REST</p>
+
+
+
+        <!-- SECCIÓN DE OPERACIONES CRUD -->
+        <div class="operations">
+            <!-- LISTAR EMPLEADOS -->
+            <div class="operation-card">
+                <h3> Listar Empleados</h3>
+                <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
+                    Obtiene la lista completa de empleados registrados
+                </p>
+                <button id="btnListEmployees">Ver Todos los Empleados</button>
+            </div>
+
+            <!-- CREAR EMPLEADO -->
+            <div class="operation-card">
+                <h3>➕ Crear Empleado</h3>
+                <div class="form-group">
+                    <label for="createName">Nombre Completo:</label>
+                    <input type="text" id="createName" placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="createEmail">Email:</label>
+                    <input type="email" id="createEmail" placeholder="juan.perez@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label for="createPosition">Puesto:</label>
+                    <input type="text" id="createPosition" placeholder="Ej: Desarrollador Senior">
+                </div>
+                <div class="form-group">
+                    <label for="createDepartment">Departamento:</label>
+                    <input type="text" id="createDepartment" placeholder="Ej: Tecnología">
+                </div>
+                <div class="form-group">
+                    <label for="createSalary">Salario:</label>
+                    <input type="number" id="createSalary" placeholder="50000">
+                </div>
+                <button id="btnCreateEmployee">Crear Empleado</button>
+            </div>
+
+            <!-- ACTUALIZAR EMPLEADO -->
+            <div class="operation-card">
+                <h3>✏️ Actualizar Empleado</h3>
+                <div class="form-group">
+                    <label for="updateId">ID del Empleado:</label>
+                    <input type="number" id="updateId" placeholder="Ej: 2">
+                </div>
+                <div class="form-group">
+                    <label for="updateName">Nombre Completo:</label>
+                    <input type="text" id="updateName" placeholder="Nuevo nombre">
+                </div>
+                <div class="form-group">
+                    <label for="updateEmail">Email:</label>
+                    <input type="email" id="updateEmail" placeholder="nuevo.email@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label for="updatePosition">Puesto:</label>
+                    <input type="text" id="updatePosition" placeholder="Nuevo puesto">
+                </div>
+                <div class="form-group">
+                    <label for="updateDepartment">Departamento:</label>
+                    <input type="text" id="updateDepartment" placeholder="Nuevo departamento">
+                </div>
+                <div class="form-group">
+                    <label for="updateSalary">Salario:</label>
+                    <input type="number" id="updateSalary" placeholder="60000">
+                </div>
+                <button id="btnUpdateEmployee">Actualizar Empleado</button>
+            </div>
+
+            <!-- ELIMINAR EMPLEADO -->
+            <div class="operation-card">
+                <h3>🗑️ Eliminar Empleado</h3>
+                <div class="form-group">
+                    <label for="deleteId">ID del Empleado:</label>
+                    <input type="number" id="deleteId" placeholder="Ej: 2">
+                </div>
+                <p style="color: #e74c3c; font-size: 12px; margin-bottom: 15px;">
+                    ⚠️ Esta acción no se puede deshacer
+                </p>
+                <button id="btnDeleteEmployee" class="btn-delete">Eliminar Empleado</button>
+            </div>
+        </div>
+
+        <!-- Área de respuesta -->
+        <div class="response-area">
+            <h3>📡 Respuesta de la API</h3>
+            <div id="responseContent">
+                <p style="color: #999; text-align: center; padding: 40px 0;">
+                    Realiza una operación para ver la respuesta aquí...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>

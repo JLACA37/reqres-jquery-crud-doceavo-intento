@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test CRUD</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px; margin: 5px; }
+        input { padding: 8px; margin: 5px; }
+        #response { background: #f0f0f0; padding: 15px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Test CRUD con ReqRes</h1>
+    
+    <div>
+        <input type="text" id="name" placeholder="Nombre">
+        <input type="text" id="job" placeholder="Trabajo">
+        <button id="crear">Crear Usuario</button>
+    </div>
+    
+    <div id="response">Respuesta aparecerá aquí...</div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        console.log("jQuery version:", $.fn.jquery);
+        
+        $('#crear').click(function() {
+            var name = $('#name').val();
+            var job = $('#job').val();
+            
+            console.log("Enviando:", {name, job});
+            
+            $.ajax({
+                url: 'https://reqres.in/api/users',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({name: name, job: job}),
+                success: function(data) {
+                    console.log("SUCCESS:", data);
+                    $('#response').html('<pre>' + JSON.stringify(data, null, 2) + '</pre>');
+                },
+                error: function(xhr, status, error) {
+                    console.log("ERROR:", {xhr, status, error});
+                    $('#response').html('ERROR: ' + status);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
